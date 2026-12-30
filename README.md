@@ -117,14 +117,14 @@ In the snippet below, "name" is a path name to a file relative from the --direct
 By default, `icloudds` creates the logging log file in the current working directory. You may specify a path in the logging-config.json and `icloudds` will create the path if needed. In addition, `icloudds` will use that path for the state logging files. If you run icloudds in the docker container, these files will be inside the container. See below how to access those files, or have them written to the host filesystem.
 
 # Clone, Install dependencies, Build, Install and Run
-`icloudds` depends on a forked version of python pyicloud library implementation pyicloud @ git+https://github.com/gordonaspin/pyicloud.git. This forked implementation has added features to properly set timestamps of objects uploaded to iCloud Drive, it also implements move functionality to move a folder, or folders to a target folder. It also resolves a retrieval limit of 200 albums (in Photos). Do not use the `pyicloud` Python package that can be installed using `pip`, it is old and does not have the required features.
+`icloudds` depends on a python pyicloud library implementation pyicloud @ git+https://github.com/timlaing/pyicloud.git.
 
 To build `icloudds`, you need Python, a few dependencies, and a virtual environment if you wish. I use pyenv and venv:
 
 ### Clone
 To clone the repo:
 ```bash
-$ git clone https://github.com/gordonaspin/icloudds.git
+$ git clone https://github.com/timlaing/icloudds.git
 ```
 You can now install dependencies, and run from source
 ```bash
@@ -148,14 +148,7 @@ $ icloudds -h
 ```
 ### Install pyicloud from git directly 
 ```bash
-$ pip install git+https://github.com/gordonaspin/pyicloud.git
-```
-or, to install the latest version of pyicloud, build and install:
-```bash
-$ git clone https://github.com/gordonaspin/pyicloud.git
-$ cd pyicloud
-$ python -m build
-$ pip install dist/*.whl
+$ pip install git+https://github.com/timlaing/pyicloud.git
 ```
 ## Usage
 ```bash
@@ -203,7 +196,7 @@ Command line options are mostly self-explanatory, with extra detail here:
 ```code
 dependencies = [
     "click==8.3.1",
-    "pyicloud @ git+https://github.com/gordonaspin/pyicloud.git",
+    "pyicloud @ git+https://github.com/timlaing/pyicloud.git",
     "watchdog==6.0.0",
     "timeloop-ng==1.0.0",
     "fasteners==0.20",
@@ -269,7 +262,7 @@ $ docker run -it --name icloudds \
 ```bash
 $ docker build --tag your-repo/icloudds:latest --progress=plain -f ./Dockerfile
 ```
-#### Building docker image from local source code and gordonaspin/pyicloud repo image locally:
+#### Building docker image from local source code repo image locally:
 ```bash
 $ docker build --tag your-repo/icloudds:latest --progress=plain -f ./Dockerfile.local
 ```
