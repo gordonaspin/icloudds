@@ -40,7 +40,7 @@
       "class": "logging.handlers.RotatingFileHandler",
       "level": "DEBUG",
       "formatter": "thread detailed",
-      "filename": "/var/log/icloudds.log",
+      "filename": "/var/log/icloudds/icloudds.log",
       "maxBytes": 10000000,
       "backupCount": 3,
       "filters": ["KeywordFilter"]
